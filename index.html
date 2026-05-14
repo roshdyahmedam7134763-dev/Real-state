@@ -1,0 +1,1464 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light" data-lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Prestige Estates — Luxury Real Estate Platform. Buy, Sell & Rent Premium Properties worldwide.">
+<meta name="keywords" content="luxury real estate, premium properties, villas, apartments, investment">
+<title>Prestige Estates | فلل فاخرة · شقق · عقارات تجارية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+/* ==================== CSS VARIABLES ==================== */
+:root {
+  --gold: #C9A84C;
+  --gold-light: #E8C97A;
+  --gold-dark: #9A7A2E;
+  --navy: #0B1F3A;
+  --navy-mid: #132847;
+  --navy-light: #1E3A5F;
+  --white: #FAFAF8;
+  --off-white: #F5F3EE;
+  --beige: #EDE8DF;
+  --gray-100: #F0EDE8;
+  --gray-200: #DDD9D0;
+  --gray-400: #9A9589;
+  --gray-600: #6B6560;
+  --gray-800: #3A3730;
+  --black: #0A0A0A;
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Montserrat', sans-serif;
+  --font-arabic: 'Tajawal', sans-serif;
+  --bg: var(--white);
+  --bg-secondary: var(--off-white);
+  --bg-card: #FFFFFF;
+  --text-primary: var(--navy);
+  --text-secondary: var(--gray-600);
+  --text-muted: var(--gray-400);
+  --border: var(--gray-200);
+  --shadow: 0 4px 30px rgba(11,31,58,0.08);
+  --shadow-lg: 0 20px 60px rgba(11,31,58,0.14);
+  --nav-bg: rgba(250,250,248,0.92);
+  --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --radius: 2px;
+}
+
+[data-theme="dark"] {
+  --bg: #0C0C0C;
+  --bg-secondary: #141414;
+  --bg-card: #1A1A1A;
+  --text-primary: #F0EDE8;
+  --text-secondary: #9A9589;
+  --text-muted: #6B6560;
+  --border: #2A2A2A;
+  --shadow: 0 4px 30px rgba(0,0,0,0.4);
+  --shadow-lg: 0 20px 60px rgba(0,0,0,0.6);
+  --nav-bg: rgba(12,12,12,0.95);
+  --navy: #F0EDE8;
+  --navy-mid: #DDD9D0;
+}
+
+/* ==================== RESET & BASE ==================== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text-primary);
+  transition: background 0.5s ease, color 0.5s ease;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+[data-lang="ar"] body,
+[data-lang="ar"] { font-family: var(--font-arabic); }
+
+[data-lang="ar"] { direction: rtl; }
+[data-lang="en"] { direction: ltr; }
+
+img { max-width: 100%; display: block; }
+a { text-decoration: none; color: inherit; }
+button { cursor: pointer; border: none; background: none; font-family: inherit; }
+ul { list-style: none; }
+
+.container { max-width: 1320px; margin: 0 auto; padding: 0 24px; }
+.section { padding: 100px 0; }
+.section-sm { padding: 60px 0; }
+
+/* ==================== TYPOGRAPHY ==================== */
+.display-title {
+  font-family: var(--font-display);
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+[data-lang="ar"] .display-title { font-family: var(--font-arabic); font-weight: 300; }
+
+.section-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.section-label::before { content: ''; width: 30px; height: 1px; background: var(--gold); display: inline-block; }
+[data-lang="ar"] .section-label { flex-direction: row-reverse; }
+[data-lang="ar"] .section-label::before { display: none; }
+[data-lang="ar"] .section-label::after { content: ''; width: 30px; height: 1px; background: var(--gold); display: inline-block; }
+
+.section-title { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 400; line-height: 1.2; color: var(--text-primary); }
+[data-lang="ar"] .section-title { font-family: var(--font-arabic); }
+.section-subtitle { color: var(--text-secondary); font-size: 0.95rem; font-weight: 300; margin-top: 16px; max-width: 560px; line-height: 1.8; }
+
+/* ==================== BUTTONS ==================== */
+.btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 14px 32px; font-size: 0.78rem; font-weight: 600;
+  letter-spacing: 0.15em; text-transform: uppercase;
+  transition: var(--transition); position: relative; overflow: hidden;
+}
+.btn-gold {
+  background: var(--gold); color: #fff;
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+}
+.btn-gold:hover { background: var(--gold-dark); transform: translateY(-2px); box-shadow: 0 8px 25px rgba(201,168,76,0.4); }
+.btn-outline {
+  border: 1px solid var(--gold); color: var(--gold);
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+}
+.btn-outline:hover { background: var(--gold); color: #fff; }
+.btn-ghost { color: var(--text-secondary); font-size: 0.78rem; letter-spacing: 0.1em; padding: 14px 0; }
+.btn-ghost:hover { color: var(--gold); }
+.btn-ghost::after { content: ' →'; }
+[data-lang="ar"] .btn-ghost::after { content: ' ←'; }
+
+/* ==================== NAVBAR ==================== */
+#navbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  background: var(--nav-bg);
+  backdrop-filter: blur(20px) saturate(1.5);
+  border-bottom: 1px solid transparent;
+  transition: var(--transition);
+  padding: 0;
+}
+#navbar.scrolled {
+  border-bottom-color: var(--border);
+  box-shadow: var(--shadow);
+}
+.nav-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  height: 76px; gap: 40px;
+}
+.nav-logo {
+  display: flex; align-items: center; gap: 12px; flex-shrink: 0;
+}
+.nav-logo-icon {
+  width: 38px; height: 38px;
+  background: var(--gold);
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: 14px; font-weight: 700;
+}
+.nav-logo-text { font-family: var(--font-display); font-size: 1.5rem; font-weight: 500; letter-spacing: 0.02em; }
+.nav-logo-text span { color: var(--gold); }
+[data-lang="ar"] .nav-logo-text { font-family: var(--font-arabic); }
+
+.nav-links { display: flex; align-items: center; gap: 4px; flex: 1; justify-content: center; }
+.nav-link {
+  padding: 8px 16px; font-size: 0.78rem; font-weight: 500; letter-spacing: 0.06em;
+  color: var(--text-secondary); transition: var(--transition); position: relative;
+  text-transform: uppercase;
+}
+.nav-link:hover, .nav-link.active { color: var(--gold); }
+.nav-link::after {
+  content: ''; position: absolute; bottom: 0; left: 16px; right: 16px;
+  height: 1px; background: var(--gold); transform: scaleX(0); transition: var(--transition);
+}
+.nav-link:hover::after, .nav-link.active::after { transform: scaleX(1); }
+
+.nav-actions { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+.nav-btn-lang {
+  padding: 7px 14px; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em;
+  border: 1px solid var(--border); color: var(--text-secondary);
+  transition: var(--transition); text-transform: uppercase;
+}
+.nav-btn-lang:hover { border-color: var(--gold); color: var(--gold); }
+
+.theme-toggle {
+  width: 44px; height: 24px; background: var(--border);
+  border-radius: 12px; position: relative; transition: var(--transition); cursor: pointer;
+}
+.theme-toggle::after {
+  content: ''; position: absolute; top: 2px; left: 2px;
+  width: 20px; height: 20px; border-radius: 50%;
+  background: var(--gold); transition: var(--transition);
+}
+[data-theme="dark"] .theme-toggle { background: var(--gold-dark); }
+[data-theme="dark"] .theme-toggle::after { left: calc(100% - 22px); }
+
+.hamburger { display: none; flex-direction: column; gap: 5px; padding: 8px; }
+.hamburger span { display: block; width: 22px; height: 1.5px; background: var(--text-primary); transition: var(--transition); }
+
+/* ==================== HERO ==================== */
+#hero {
+  height: 100vh; min-height: 700px; position: relative;
+  display: flex; align-items: flex-end; overflow: hidden;
+}
+.hero-slides { position: absolute; inset: 0; }
+.hero-slide {
+  position: absolute; inset: 0; opacity: 0;
+  transition: opacity 1.2s ease;
+}
+.hero-slide.active { opacity: 1; }
+.hero-slide img { width: 100%; height: 100%; object-fit: cover; }
+.hero-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(
+    to right,
+    rgba(11,31,58,0.85) 0%,
+    rgba(11,31,58,0.5) 50%,
+    rgba(11,31,58,0.2) 100%
+  );
+}
+[data-lang="ar"] .hero-overlay {
+  background: linear-gradient(to left, rgba(11,31,58,0.85) 0%, rgba(11,31,58,0.5) 50%, rgba(11,31,58,0.2) 100%);
+}
+[data-theme="dark"] .hero-overlay { background: linear-gradient(to right, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.6) 50%, rgba(0,0,0,0.3) 100%); }
+
+.hero-content {
+  position: relative; z-index: 2; padding: 0 0 100px;
+  width: 100%; color: #fff;
+}
+.hero-eyebrow {
+  font-size: 10px; font-weight: 600; letter-spacing: 0.4em; text-transform: uppercase;
+  color: var(--gold-light); margin-bottom: 24px;
+  display: flex; align-items: center; gap: 16px;
+  animation: fadeInUp 0.8s ease 0.2s both;
+}
+.hero-eyebrow::before { content: ''; width: 40px; height: 1px; background: var(--gold-light); }
+[data-lang="ar"] .hero-eyebrow { flex-direction: row-reverse; }
+[data-lang="ar"] .hero-eyebrow::before { display: none; }
+[data-lang="ar"] .hero-eyebrow::after { content: ''; width: 40px; height: 1px; background: var(--gold-light); }
+
+.hero-title {
+  font-family: var(--font-display); font-size: clamp(2.8rem, 6vw, 5.5rem);
+  font-weight: 300; line-height: 1.08; letter-spacing: -0.02em;
+  color: #fff; margin-bottom: 28px; max-width: 680px;
+  animation: fadeInUp 0.8s ease 0.4s both;
+}
+[data-lang="ar"] .hero-title { font-family: var(--font-arabic); }
+
+.hero-title em { font-style: italic; color: var(--gold-light); }
+.hero-desc {
+  font-size: 0.95rem; font-weight: 300; line-height: 1.9;
+  color: rgba(255,255,255,0.75); max-width: 480px; margin-bottom: 44px;
+  animation: fadeInUp 0.8s ease 0.6s both;
+}
+.hero-actions { display: flex; gap: 16px; flex-wrap: wrap; animation: fadeInUp 0.8s ease 0.8s both; }
+.hero-stats {
+  position: absolute; bottom: 100px; right: 0;
+  display: flex; gap: 0;
+  z-index: 3;
+  animation: fadeInRight 0.8s ease 1s both;
+}
+[data-lang="ar"] .hero-stats { right: auto; left: 0; animation: fadeInLeft 0.8s ease 1s both; }
+.hero-stat {
+  padding: 24px 32px; background: rgba(255,255,255,0.06);
+  backdrop-filter: blur(10px); border-left: 1px solid rgba(255,255,255,0.1);
+  text-align: center; color: #fff;
+}
+[data-lang="ar"] .hero-stat { border-left: none; border-right: 1px solid rgba(255,255,255,0.1); }
+.hero-stat:first-child { border-left: none; }
+[data-lang="ar"] .hero-stat:first-child { border-right: none; }
+.hero-stat-num { font-family: var(--font-display); font-size: 2.2rem; font-weight: 300; color: var(--gold-light); }
+.hero-stat-label { font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; opacity: 0.7; margin-top: 4px; }
+
+/* Slide indicators */
+.hero-indicators {
+  position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%);
+  display: flex; gap: 8px; z-index: 5;
+}
+.hero-dot { width: 6px; height: 6px; border-radius: 3px; background: rgba(255,255,255,0.3); transition: var(--transition); cursor: pointer; }
+.hero-dot.active { width: 28px; background: var(--gold); }
+
+/* ==================== SEARCH BAR ==================== */
+.search-bar-wrap {
+  position: relative; z-index: 10; margin-top: -64px;
+}
+.search-tabs {
+  display: flex; gap: 0; margin-bottom: 0;
+}
+.search-tab {
+  padding: 12px 28px; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.1em;
+  text-transform: uppercase; color: rgba(255,255,255,0.7); background: rgba(11,31,58,0.6);
+  transition: var(--transition); cursor: pointer; border-bottom: 2px solid transparent;
+}
+.search-tab.active { color: var(--gold); background: rgba(11,31,58,0.9); border-bottom-color: var(--gold); }
+.search-box {
+  background: var(--bg-card); padding: 28px 32px;
+  box-shadow: var(--shadow-lg);
+  display: grid; grid-template-columns: 1fr 1fr 1fr 1fr auto; gap: 16px; align-items: end;
+}
+.search-field label { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); display: block; margin-bottom: 8px; }
+.search-field select, .search-field input {
+  width: 100%; padding: 12px 0; font-size: 0.9rem; font-family: inherit;
+  background: none; border: none; border-bottom: 1px solid var(--border);
+  color: var(--text-primary); outline: none; transition: var(--transition);
+  appearance: none; -webkit-appearance: none;
+}
+.search-field select:focus, .search-field input:focus { border-bottom-color: var(--gold); }
+
+/* ==================== FEATURED PROPERTIES ==================== */
+.properties-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+}
+.property-card {
+  background: var(--bg-card); border: 1px solid var(--border);
+  transition: var(--transition); position: relative; overflow: hidden; group: true;
+}
+.property-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-4px); }
+.property-card-img {
+  position: relative; overflow: hidden; height: 260px;
+}
+.property-card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s ease; }
+.property-card:hover .property-card-img img { transform: scale(1.06); }
+.property-badge {
+  position: absolute; top: 16px; left: 16px; z-index: 2;
+  padding: 5px 14px; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase;
+}
+[data-lang="ar"] .property-badge { left: auto; right: 16px; }
+.badge-new { background: var(--gold); color: #fff; }
+.badge-featured { background: var(--navy-light); color: #fff; }
+.badge-sold { background: #333; color: var(--gray-400); }
+.property-save {
+  position: absolute; top: 16px; right: 16px; z-index: 2;
+  width: 36px; height: 36px; background: rgba(255,255,255,0.9); backdrop-filter: blur(4px);
+  display: flex; align-items: center; justify-content: center;
+  transition: var(--transition); color: var(--gray-400); font-size: 16px;
+}
+[data-lang="ar"] .property-save { right: auto; left: 16px; }
+.property-save:hover, .property-save.saved { color: #e53e3e; background: #fff; }
+.property-save.saved { color: #e53e3e; }
+.property-type-tag {
+  position: absolute; bottom: 16px; left: 16px; z-index: 2;
+  padding: 4px 12px; background: rgba(11,31,58,0.8); color: rgba(255,255,255,0.9);
+  font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; backdrop-filter: blur(4px);
+}
+[data-lang="ar"] .property-type-tag { left: auto; right: 16px; }
+
+.property-card-body { padding: 24px; }
+.property-price { font-family: var(--font-display); font-size: 1.6rem; font-weight: 500; color: var(--gold); margin-bottom: 6px; }
+.property-title { font-size: 1rem; font-weight: 600; color: var(--text-primary); margin-bottom: 6px; line-height: 1.4; }
+.property-location { font-size: 0.8rem; color: var(--text-muted); display: flex; align-items: center; gap: 6px; margin-bottom: 20px; }
+.property-location::before { content: '◈'; color: var(--gold); font-size: 10px; }
+.property-specs {
+  display: flex; gap: 0; border-top: 1px solid var(--border); padding-top: 16px;
+}
+.property-spec {
+  flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px;
+  border-right: 1px solid var(--border); padding: 0 8px;
+}
+.property-spec:last-child { border-right: none; }
+[data-lang="ar"] .property-spec { border-right: none; border-left: 1px solid var(--border); }
+[data-lang="ar"] .property-spec:last-child { border-left: none; }
+.property-spec-val { font-size: 0.95rem; font-weight: 600; color: var(--text-primary); }
+.property-spec-label { font-size: 0.65rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
+.property-card-footer {
+  padding: 0 24px 20px; display: flex; align-items: center; justify-content: space-between;
+  border-top: 1px solid var(--border); padding-top: 16px; margin-top: 16px;
+}
+
+/* ==================== AGENTS ==================== */
+.agents-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.agent-card {
+  background: var(--bg-card); border: 1px solid var(--border); padding: 32px 24px;
+  text-align: center; transition: var(--transition);
+}
+.agent-card:hover { border-color: var(--gold); box-shadow: var(--shadow-lg); }
+.agent-avatar {
+  width: 88px; height: 88px; border-radius: 50%; margin: 0 auto 20px;
+  overflow: hidden; border: 2px solid var(--gold);
+}
+.agent-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.agent-name { font-family: var(--font-display); font-size: 1.2rem; font-weight: 500; color: var(--text-primary); margin-bottom: 4px; }
+[data-lang="ar"] .agent-name { font-family: var(--font-arabic); }
+.agent-title { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
+.agent-stats { display: flex; justify-content: center; gap: 24px; margin-bottom: 20px; }
+.agent-stat { text-align: center; }
+.agent-stat-val { font-family: var(--font-display); font-size: 1.3rem; font-weight: 400; color: var(--text-primary); }
+.agent-stat-label { font-size: 0.65rem; letter-spacing: 0.1em; color: var(--text-muted); }
+.agent-contact { display: flex; gap: 8px; justify-content: center; }
+.agent-btn { width: 38px; height: 38px; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 15px; color: var(--text-muted); transition: var(--transition); }
+.agent-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+/* ==================== TESTIMONIALS ==================== */
+.testimonials-wrap { position: relative; }
+.testimonial-slider { display: flex; gap: 24px; overflow: hidden; }
+.testimonial-card {
+  flex: 0 0 calc(33.333% - 16px); background: var(--bg-card);
+  border: 1px solid var(--border); padding: 40px; position: relative;
+}
+.testimonial-quote {
+  font-family: var(--font-display); font-size: 5rem; line-height: 1;
+  color: var(--gold); opacity: 0.3; position: absolute; top: 20px; right: 28px;
+  font-style: italic;
+}
+[data-lang="ar"] .testimonial-quote { right: auto; left: 28px; }
+.testimonial-text { font-size: 0.95rem; font-style: italic; color: var(--text-secondary); line-height: 1.8; margin-bottom: 28px; font-family: var(--font-display); font-weight: 400; }
+[data-lang="ar"] .testimonial-text { font-family: var(--font-arabic); font-style: normal; }
+.testimonial-author { display: flex; align-items: center; gap: 14px; }
+.testimonial-avatar { width: 48px; height: 48px; border-radius: 50%; overflow: hidden; border: 1px solid var(--gold); }
+.testimonial-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.testimonial-name { font-size: 0.9rem; font-weight: 600; color: var(--text-primary); }
+.testimonial-role { font-size: 0.72rem; color: var(--gold); letter-spacing: 0.1em; }
+.testimonial-stars { color: var(--gold); font-size: 12px; margin-bottom: 4px; }
+
+/* ==================== STATS SECTION ==================== */
+.stats-section {
+  background: var(--navy-mid); padding: 80px 0;
+}
+[data-theme="dark"] .stats-section { background: #111; }
+.stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
+.stat-item {
+  padding: 40px; border-right: 1px solid rgba(255,255,255,0.08); text-align: center;
+}
+.stat-item:last-child { border-right: none; }
+[data-lang="ar"] .stat-item { border-right: none; border-left: 1px solid rgba(255,255,255,0.08); }
+[data-lang="ar"] .stat-item:last-child { border-left: none; }
+.stat-num { font-family: var(--font-display); font-size: 3.5rem; font-weight: 300; color: var(--gold-light); line-height: 1; }
+.stat-label { font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-top: 12px; }
+
+/* ==================== MORTGAGE CALCULATOR ==================== */
+.calculator-wrap {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+  background: var(--bg-card); border: 1px solid var(--border); overflow: hidden;
+}
+.calc-left { padding: 60px; }
+.calc-right { background: var(--navy-mid); padding: 60px; color: #fff; }
+[data-theme="dark"] .calc-right { background: #111; }
+.calc-field { margin-bottom: 28px; }
+.calc-label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-secondary); display: block; margin-bottom: 8px; }
+.calc-input {
+  width: 100%; padding: 14px 0; font-size: 1rem; font-family: inherit;
+  background: none; border: none; border-bottom: 1px solid var(--border);
+  color: var(--text-primary); outline: none; transition: var(--transition);
+}
+.calc-input:focus { border-bottom-color: var(--gold); }
+.calc-slider { width: 100%; -webkit-appearance: none; height: 2px; background: var(--border); outline: none; margin-top: 12px; cursor: pointer; }
+.calc-slider::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; background: var(--gold); border-radius: 50%; cursor: pointer; }
+.calc-result-label { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 8px; }
+.calc-result-amount { font-family: var(--font-display); font-size: 3rem; font-weight: 300; color: var(--gold-light); margin-bottom: 4px; }
+.calc-result-period { font-size: 0.8rem; color: rgba(255,255,255,0.4); }
+.calc-breakdown { margin-top: 40px; }
+.calc-breakdown-item { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
+.calc-breakdown-item:last-child { border-bottom: none; }
+.calc-breakdown-label { font-size: 0.8rem; color: rgba(255,255,255,0.5); }
+.calc-breakdown-val { font-size: 0.9rem; color: rgba(255,255,255,0.85); font-weight: 500; }
+
+/* ==================== NEWSLETTER ==================== */
+.newsletter-section {
+  background: var(--gold); padding: 80px 0;
+}
+.newsletter-inner { display: flex; align-items: center; justify-content: space-between; gap: 40px; }
+.newsletter-text h2 { font-family: var(--font-display); font-size: 2.4rem; font-weight: 300; color: #fff; }
+[data-lang="ar"] .newsletter-text h2 { font-family: var(--font-arabic); }
+.newsletter-text p { color: rgba(255,255,255,0.8); margin-top: 8px; font-size: 0.9rem; }
+.newsletter-form { display: flex; gap: 0; flex-shrink: 0; }
+.newsletter-input {
+  padding: 16px 24px; font-size: 0.9rem; font-family: inherit;
+  background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3);
+  color: #fff; outline: none; width: 300px;
+}
+.newsletter-input::placeholder { color: rgba(255,255,255,0.6); }
+.newsletter-submit {
+  padding: 16px 28px; background: var(--navy); color: #fff; font-size: 0.78rem;
+  font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; transition: var(--transition);
+}
+.newsletter-submit:hover { background: #fff; color: var(--navy); }
+
+/* ==================== FOOTER ==================== */
+#footer {
+  background: var(--navy-mid); color: rgba(255,255,255,0.7); padding: 80px 0 0;
+}
+[data-theme="dark"] #footer { background: #0A0A0A; }
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 60px; margin-bottom: 60px; }
+.footer-brand p { font-size: 0.85rem; line-height: 1.9; margin-top: 20px; max-width: 280px; }
+.footer-col h4 { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold-light); margin-bottom: 24px; }
+.footer-links { display: flex; flex-direction: column; gap: 12px; }
+.footer-link { font-size: 0.85rem; color: rgba(255,255,255,0.5); transition: var(--transition); }
+.footer-link:hover { color: var(--gold-light); }
+.footer-bottom { border-top: 1px solid rgba(255,255,255,0.06); padding: 24px 0; display: flex; justify-content: space-between; align-items: center; }
+.footer-copy { font-size: 0.78rem; color: rgba(255,255,255,0.3); }
+.footer-social { display: flex; gap: 12px; }
+.social-btn { width: 36px; height: 36px; border: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; font-size: 14px; color: rgba(255,255,255,0.4); transition: var(--transition); }
+.social-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+/* ==================== SECTION HEADER ==================== */
+.section-header { margin-bottom: 60px; }
+.section-header.center { text-align: center; }
+.section-header.center .section-label { justify-content: center; }
+.section-header.center .section-label::before { display: none; }
+.section-header.center .section-subtitle { margin: 16px auto 0; }
+
+/* ==================== NEW PROJECTS ==================== */
+.projects-grid { display: grid; grid-template-columns: 1.5fr 1fr; grid-template-rows: 300px 300px; gap: 16px; }
+.project-card { position: relative; overflow: hidden; cursor: pointer; }
+.project-card:first-child { grid-row: span 2; }
+.project-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s ease; }
+.project-card:hover img { transform: scale(1.06); }
+.project-overlay {
+  position: absolute; inset: 0; background: linear-gradient(to top, rgba(11,31,58,0.9) 0%, transparent 60%);
+  padding: 28px; display: flex; flex-direction: column; justify-content: flex-end;
+}
+.project-name { font-family: var(--font-display); font-size: 1.4rem; font-weight: 400; color: #fff; }
+[data-lang="ar"] .project-name { font-family: var(--font-arabic); }
+.project-location { font-size: 0.75rem; color: var(--gold-light); letter-spacing: 0.1em; margin-top: 4px; }
+.project-price { font-size: 0.85rem; color: rgba(255,255,255,0.7); margin-top: 8px; }
+
+/* ==================== TABS FOR LISTINGS ==================== */
+.listing-tabs { display: flex; gap: 0; border-bottom: 1px solid var(--border); margin-bottom: 40px; }
+.listing-tab { padding: 14px 24px; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); transition: var(--transition); cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.listing-tab.active { color: var(--gold); border-bottom-color: var(--gold); }
+.listing-tab:hover { color: var(--text-primary); }
+
+/* ==================== FAQ ==================== */
+.faq-list { display: flex; flex-direction: column; gap: 0; }
+.faq-item { border-bottom: 1px solid var(--border); }
+.faq-q {
+  padding: 24px 0; display: flex; justify-content: space-between; align-items: center;
+  cursor: pointer; font-size: 0.95rem; font-weight: 500; color: var(--text-primary);
+  transition: var(--transition);
+}
+.faq-q:hover { color: var(--gold); }
+.faq-icon { width: 24px; height: 24px; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 16px; color: var(--gold); transition: var(--transition); flex-shrink: 0; }
+.faq-item.open .faq-icon { transform: rotate(45deg); }
+.faq-a { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; }
+.faq-a-inner { padding: 0 0 24px; font-size: 0.9rem; color: var(--text-secondary); line-height: 1.8; }
+.faq-item.open .faq-a { max-height: 200px; }
+
+/* ==================== INSIGHTS ==================== */
+.insights-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.insight-card { background: var(--bg-card); border: 1px solid var(--border); overflow: hidden; transition: var(--transition); }
+.insight-card:hover { box-shadow: var(--shadow-lg); }
+.insight-img { height: 200px; overflow: hidden; }
+.insight-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+.insight-card:hover .insight-img img { transform: scale(1.05); }
+.insight-body { padding: 28px; }
+.insight-cat { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
+.insight-title { font-size: 1rem; font-weight: 600; color: var(--text-primary); line-height: 1.5; margin-bottom: 12px; }
+.insight-date { font-size: 0.75rem; color: var(--text-muted); }
+
+/* ==================== ANIMATIONS ==================== */
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeInRight { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes fadeInLeft { from { opacity: 0; transform: translateX(-30px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+.reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.8s ease, transform 0.8s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+/* ==================== MOBILE NAV ==================== */
+.mobile-menu {
+  position: fixed; inset: 0; z-index: 999; background: var(--bg);
+  display: flex; flex-direction: column; padding: 100px 24px 40px;
+  transform: translateX(100%); transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.mobile-menu.open { transform: translateX(0); }
+[data-lang="ar"] .mobile-menu { transform: translateX(-100%); }
+[data-lang="ar"] .mobile-menu.open { transform: translateX(0); }
+.mobile-link { padding: 16px 0; font-family: var(--font-display); font-size: 1.8rem; font-weight: 300; color: var(--text-primary); border-bottom: 1px solid var(--border); }
+[data-lang="ar"] .mobile-link { font-family: var(--font-arabic); }
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 1100px) {
+  .properties-grid { grid-template-columns: repeat(2, 1fr); }
+  .agents-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+}
+
+@media (max-width: 900px) {
+  .search-box { grid-template-columns: 1fr 1fr; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .projects-grid { grid-template-columns: 1fr; grid-template-rows: auto; }
+  .projects-grid .project-card:first-child { grid-row: span 1; }
+  .calculator-wrap { grid-template-columns: 1fr; }
+  .newsletter-inner { flex-direction: column; }
+  .insights-grid { grid-template-columns: repeat(2, 1fr); }
+  .testimonial-slider { flex-wrap: wrap; }
+  .testimonial-card { flex: 0 0 100%; }
+}
+
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .properties-grid { grid-template-columns: 1fr; }
+  .agents-grid { grid-template-columns: 1fr 1fr; }
+  .search-box { grid-template-columns: 1fr; }
+  .hero-stats { display: none; }
+  .hero-actions { flex-direction: column; }
+  .newsletter-form { flex-direction: column; width: 100%; }
+  .newsletter-input { width: 100%; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .insights-grid { grid-template-columns: 1fr; }
+  .section { padding: 70px 0; }
+}
+</style>
+</head>
+<body>
+
+<!-- ==================== NAVBAR ==================== -->
+<nav id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">
+        <div class="nav-logo-icon">P</div>
+        <div class="nav-logo-text">Prestige<span>Estates</span></div>
+      </a>
+      <div class="nav-links">
+        <a class="nav-link active" href="#" data-en="Home" data-ar="الرئيسية">Home</a>
+        <a class="nav-link" href="#properties" data-en="Properties" data-ar="العقارات">Properties</a>
+        <a class="nav-link" href="#projects" data-en="New Projects" data-ar="مشاريع جديدة">New Projects</a>
+        <a class="nav-link" href="#agents" data-en="Agents" data-ar="الوكلاء">Agents</a>
+        <a class="nav-link" href="#insights" data-en="Insights" data-ar="المدونة">Insights</a>
+        <a class="nav-link" href="#contact" data-en="Contact" data-ar="تواصل">Contact</a>
+      </div>
+      <div class="nav-actions">
+        <button class="nav-btn-lang" id="langToggle">عربي</button>
+        <button class="theme-toggle" id="themeToggle" title="Toggle theme"></button>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a class="mobile-link" href="#" data-en="Home" data-ar="الرئيسية">Home</a>
+  <a class="mobile-link" href="#properties" data-en="Properties" data-ar="العقارات">Properties</a>
+  <a class="mobile-link" href="#projects" data-en="New Projects" data-ar="مشاريع جديدة">New Projects</a>
+  <a class="mobile-link" href="#agents" data-en="Agents" data-ar="الوكلاء">Agents</a>
+  <a class="mobile-link" href="#insights" data-en="Insights" data-ar="المدونة">Insights</a>
+  <a class="mobile-link" href="#contact" data-en="Contact" data-ar="تواصل">Contact</a>
+</div>
+
+<!-- ==================== HERO ==================== -->
+<section id="hero">
+  <div class="hero-slides">
+    <div class="hero-slide active">
+      <img src="https://images.unsplash.com/photo-1613977257363-707ba9348227?w=1920&q=85&auto=format&fit=crop" alt="Luxury Villa" loading="eager">
+    </div>
+    <div class="hero-slide">
+      <img src="https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?w=1920&q=80&auto=format&fit=crop" alt="Luxury Apartment" loading="lazy">
+    </div>
+    <div class="hero-slide">
+      <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1920&q=80&auto=format&fit=crop" alt="Premium Interior" loading="lazy">
+    </div>
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-eyebrow" data-en="Premium Real Estate Since 2008" data-ar="عقارات فاخرة منذ عام ٢٠٠٨">Premium Real Estate Since 2008</div>
+      <h1 class="hero-title">
+        <span data-en="Discover Your" data-ar="اكتشف">Discover Your</span><br>
+        <em data-en="Dream Property" data-ar="عقارك المثالي">Dream Property</em>
+      </h1>
+      <p class="hero-desc" data-en="Curated luxury villas, penthouses and commercial spaces in the world's most coveted destinations. Where excellence meets investment." data-ar="فلل فاخرة وبنتهاوس ومساحات تجارية مختارة بعناية في أرقى الوجهات العالمية. حيث يلتقي التميز بالاستثمار.">Curated luxury villas, penthouses and commercial spaces in the world's most coveted destinations. Where excellence meets investment.</p>
+      <div class="hero-actions">
+        <a href="#properties" class="btn btn-gold" data-en="Explore Properties" data-ar="استكشف العقارات">Explore Properties</a>
+        <a href="#calculator" class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,0.4);" data-en="Mortgage Calculator" data-ar="حاسبة التمويل">Mortgage Calculator</a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="hero-stat-num">2,400+</div>
+      <div class="hero-stat-label" data-en="Properties" data-ar="عقار">Properties</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">18</div>
+      <div class="hero-stat-label" data-en="Cities" data-ar="مدينة">Cities</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">$4.2B</div>
+      <div class="hero-stat-label" data-en="Transactions" data-ar="إجمالي الصفقات">Transactions</div>
+    </div>
+  </div>
+  <div class="hero-indicators">
+    <div class="hero-dot active" data-idx="0"></div>
+    <div class="hero-dot" data-idx="1"></div>
+    <div class="hero-dot" data-idx="2"></div>
+  </div>
+</section>
+
+<!-- ==================== SEARCH BAR ==================== -->
+<div class="search-bar-wrap">
+  <div class="container">
+    <div class="search-tabs">
+      <button class="search-tab active" data-en="Buy" data-ar="شراء">Buy</button>
+      <button class="search-tab" data-en="Rent" data-ar="إيجار">Rent</button>
+      <button class="search-tab" data-en="Commercial" data-ar="تجاري">Commercial</button>
+    </div>
+    <div class="search-box">
+      <div class="search-field">
+        <label data-en="Location" data-ar="الموقع">Location</label>
+        <select>
+          <option data-en="Any Location" data-ar="أي موقع">Any Location</option>
+          <option>Dubai Marina</option>
+          <option>Downtown Dubai</option>
+          <option>Palm Jumeirah</option>
+          <option>Cairo - New Capital</option>
+          <option>Abu Dhabi Corniche</option>
+        </select>
+      </div>
+      <div class="search-field">
+        <label data-en="Property Type" data-ar="نوع العقار">Property Type</label>
+        <select>
+          <option data-en="All Types" data-ar="جميع الأنواع">All Types</option>
+          <option data-en="Villa" data-ar="فيلا">Villa</option>
+          <option data-en="Apartment" data-ar="شقة">Apartment</option>
+          <option data-en="Penthouse" data-ar="بنتهاوس">Penthouse</option>
+          <option data-en="Commercial" data-ar="تجاري">Commercial</option>
+        </select>
+      </div>
+      <div class="search-field">
+        <label data-en="Price Range" data-ar="نطاق السعر">Price Range</label>
+        <select>
+          <option>Any Price</option>
+          <option>$500K – $1M</option>
+          <option>$1M – $3M</option>
+          <option>$3M – $5M</option>
+          <option>$5M+</option>
+        </select>
+      </div>
+      <div class="search-field">
+        <label data-en="Bedrooms" data-ar="غرف النوم">Bedrooms</label>
+        <select>
+          <option data-en="Any" data-ar="أي عدد">Any</option>
+          <option>1+</option><option>2+</option><option>3+</option><option>4+</option><option>5+</option>
+        </select>
+      </div>
+      <button class="btn btn-gold" data-en="Search" data-ar="بحث">Search</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== FEATURED PROPERTIES ==================== -->
+<section id="properties" class="section" style="background: var(--bg-secondary);">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label" data-en="Premium Listings" data-ar="عروض مختارة">Premium Listings</div>
+      <h2 class="section-title" data-en="Featured Properties" data-ar="العقارات المميزة">Featured Properties</h2>
+      <p class="section-subtitle" data-en="Handpicked luxury properties from Dubai, Cairo, Abu Dhabi and beyond. Each residence a statement of architectural excellence." data-ar="عقارات فاخرة مختارة من دبي والقاهرة وأبوظبي وما وراءها. كل مسكن تحفة معمارية.">Handpicked luxury properties from Dubai, Cairo, Abu Dhabi and beyond. Each residence a statement of architectural excellence.</p>
+    </div>
+    <div class="listing-tabs reveal">
+      <button class="listing-tab active" data-en="All" data-ar="الكل">All</button>
+      <button class="listing-tab" data-en="For Sale" data-ar="للبيع">For Sale</button>
+      <button class="listing-tab" data-en="For Rent" data-ar="للإيجار">For Rent</button>
+      <button class="listing-tab" data-en="New Projects" data-ar="مشاريع جديدة">New Projects</button>
+    </div>
+    <div class="properties-grid">
+
+      <!-- Card 1 -->
+      <div class="property-card reveal reveal-delay-1">
+        <div class="property-card-img">
+          <img src="https://images.unsplash.com/photo-1613977257363-707ba9348227?w=700&q=80&auto=format&fit=crop" alt="Palm Jumeirah Villa" loading="lazy">
+          <div class="property-badge badge-new" data-en="New" data-ar="جديد">New</div>
+          <button class="property-save" title="Save">♡</button>
+          <div class="property-type-tag" data-en="Villa" data-ar="فيلا">Villa</div>
+        </div>
+        <div class="property-card-body">
+          <div class="property-price">$4,200,000</div>
+          <div class="property-title" data-en="Palm Jumeirah Waterfront Villa" data-ar="فيلا على شاطئ نخلة جميرا">Palm Jumeirah Waterfront Villa</div>
+          <div class="property-location" data-en="Palm Jumeirah, Dubai" data-ar="نخلة جميرا، دبي">Palm Jumeirah, Dubai</div>
+          <div class="property-specs">
+            <div class="property-spec"><div class="property-spec-val">6</div><div class="property-spec-label" data-en="Beds" data-ar="غرف">Beds</div></div>
+            <div class="property-spec"><div class="property-spec-val">7</div><div class="property-spec-label" data-en="Baths" data-ar="حمامات">Baths</div></div>
+            <div class="property-spec"><div class="property-spec-val">8,200</div><div class="property-spec-label" data-en="Sq. Ft" data-ar="قدم">Sq. Ft</div></div>
+          </div>
+        </div>
+        <div class="property-card-footer">
+          <button class="btn btn-ghost" style="font-size:0.72rem;" data-en="Quick View" data-ar="معاينة سريعة">Quick View</button>
+          <button class="btn btn-gold" style="padding:10px 20px;font-size:0.7rem;" data-en="Contact Agent" data-ar="تواصل مع الوكيل">Contact Agent</button>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="property-card reveal reveal-delay-2">
+        <div class="property-card-img">
+          <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=700&q=80&auto=format&fit=crop" alt="Downtown Penthouse" loading="lazy">
+          <div class="property-badge badge-featured" data-en="Featured" data-ar="مميز">Featured</div>
+          <button class="property-save saved" title="Saved">♥</button>
+          <div class="property-type-tag" data-en="Penthouse" data-ar="بنتهاوس">Penthouse</div>
+        </div>
+        <div class="property-card-body">
+          <div class="property-price">$6,800,000</div>
+          <div class="property-title" data-en="Burj Khalifa View Penthouse" data-ar="بنتهاوس بإطلالة برج خليفة">Burj Khalifa View Penthouse</div>
+          <div class="property-location" data-en="Downtown Dubai" data-ar="وسط مدينة دبي">Downtown Dubai</div>
+          <div class="property-specs">
+            <div class="property-spec"><div class="property-spec-val">4</div><div class="property-spec-label" data-en="Beds" data-ar="غرف">Beds</div></div>
+            <div class="property-spec"><div class="property-spec-val">5</div><div class="property-spec-label" data-en="Baths" data-ar="حمامات">Baths</div></div>
+            <div class="property-spec"><div class="property-spec-val">5,600</div><div class="property-spec-label" data-en="Sq. Ft" data-ar="قدم">Sq. Ft</div></div>
+          </div>
+        </div>
+        <div class="property-card-footer">
+          <button class="btn btn-ghost" style="font-size:0.72rem;" data-en="Quick View" data-ar="معاينة سريعة">Quick View</button>
+          <button class="btn btn-gold" style="padding:10px 20px;font-size:0.7rem;" data-en="Contact Agent" data-ar="تواصل مع الوكيل">Contact Agent</button>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="property-card reveal reveal-delay-3">
+        <div class="property-card-img">
+          <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=700&q=80&auto=format&fit=crop" alt="Marina Apartment" loading="lazy">
+          <div class="property-badge badge-new" data-en="New" data-ar="جديد">New</div>
+          <button class="property-save" title="Save">♡</button>
+          <div class="property-type-tag" data-en="Apartment" data-ar="شقة">Apartment</div>
+        </div>
+        <div class="property-card-body">
+          <div class="property-price">$1,750,000</div>
+          <div class="property-title" data-en="Marina Skyline Residence" data-ar="شقة سكاي لاين مارينا">Marina Skyline Residence</div>
+          <div class="property-location" data-en="Dubai Marina" data-ar="دبي مارينا">Dubai Marina</div>
+          <div class="property-specs">
+            <div class="property-spec"><div class="property-spec-val">3</div><div class="property-spec-label" data-en="Beds" data-ar="غرف">Beds</div></div>
+            <div class="property-spec"><div class="property-spec-val">4</div><div class="property-spec-label" data-en="Baths" data-ar="حمامات">Baths</div></div>
+            <div class="property-spec"><div class="property-spec-val">2,800</div><div class="property-spec-label" data-en="Sq. Ft" data-ar="قدم">Sq. Ft</div></div>
+          </div>
+        </div>
+        <div class="property-card-footer">
+          <button class="btn btn-ghost" style="font-size:0.72rem;" data-en="Quick View" data-ar="معاينة سريعة">Quick View</button>
+          <button class="btn btn-gold" style="padding:10px 20px;font-size:0.7rem;" data-en="Contact Agent" data-ar="تواصل مع الوكيل">Contact Agent</button>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="property-card reveal reveal-delay-1">
+        <div class="property-card-img">
+          <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=700&q=80&auto=format&fit=crop" alt="Abu Dhabi Villa" loading="lazy">
+          <div class="property-badge badge-featured" data-en="Featured" data-ar="مميز">Featured</div>
+          <button class="property-save" title="Save">♡</button>
+          <div class="property-type-tag" data-en="Villa" data-ar="فيلا">Villa</div>
+        </div>
+        <div class="property-card-body">
+          <div class="property-price">$3,100,000</div>
+          <div class="property-title" data-en="Saadiyat Island Private Estate" data-ar="عقار خاص في جزيرة السعديات">Saadiyat Island Private Estate</div>
+          <div class="property-location" data-en="Abu Dhabi" data-ar="أبوظبي">Abu Dhabi</div>
+          <div class="property-specs">
+            <div class="property-spec"><div class="property-spec-val">5</div><div class="property-spec-label" data-en="Beds" data-ar="غرف">Beds</div></div>
+            <div class="property-spec"><div class="property-spec-val">6</div><div class="property-spec-label" data-en="Baths" data-ar="حمامات">Baths</div></div>
+            <div class="property-spec"><div class="property-spec-val">6,400</div><div class="property-spec-label" data-en="Sq. Ft" data-ar="قدم">Sq. Ft</div></div>
+          </div>
+        </div>
+        <div class="property-card-footer">
+          <button class="btn btn-ghost" style="font-size:0.72rem;" data-en="Quick View" data-ar="معاينة سريعة">Quick View</button>
+          <button class="btn btn-gold" style="padding:10px 20px;font-size:0.7rem;" data-en="Contact Agent" data-ar="تواصل مع الوكيل">Contact Agent</button>
+        </div>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="property-card reveal reveal-delay-2">
+        <div class="property-card-img">
+          <img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=700&q=80&auto=format&fit=crop" alt="New Cairo Mansion" loading="lazy">
+          <div class="property-badge badge-new" data-en="New" data-ar="جديد">New</div>
+          <button class="property-save" title="Save">♡</button>
+          <div class="property-type-tag" data-en="Mansion" data-ar="قصر">Mansion</div>
+        </div>
+        <div class="property-card-body">
+          <div class="property-price">$2,500,000</div>
+          <div class="property-title" data-en="New Capital Luxury Mansion" data-ar="قصر فاخر في العاصمة الإدارية">New Capital Luxury Mansion</div>
+          <div class="property-location" data-en="New Administrative Capital, Cairo" data-ar="العاصمة الإدارية الجديدة، القاهرة">New Administrative Capital, Cairo</div>
+          <div class="property-specs">
+            <div class="property-spec"><div class="property-spec-val">7</div><div class="property-spec-label" data-en="Beds" data-ar="غرف">Beds</div></div>
+            <div class="property-spec"><div class="property-spec-val">8</div><div class="property-spec-label" data-en="Baths" data-ar="حمامات">Baths</div></div>
+            <div class="property-spec"><div class="property-spec-val">9,100</div><div class="property-spec-label" data-en="Sq. Ft" data-ar="قدم">Sq. Ft</div></div>
+          </div>
+        </div>
+        <div class="property-card-footer">
+          <button class="btn btn-ghost" style="font-size:0.72rem;" data-en="Quick View" data-ar="معاينة سريعة">Quick View</button>
+          <button class="btn btn-gold" style="padding:10px 20px;font-size:0.7rem;" data-en="Contact Agent" data-ar="تواصل مع الوكيل">Contact Agent</button>
+        </div>
+      </div>
+
+      <!-- Card 6 -->
+      <div class="property-card reveal reveal-delay-3">
+        <div class="property-card-img">
+          <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=700&q=80&auto=format&fit=crop" alt="JBR Apartment" loading="lazy">
+          <button class="property-save" title="Save">♡</button>
+          <div class="property-type-tag" data-en="For Rent" data-ar="للإيجار">For Rent</div>
+        </div>
+        <div class="property-card-body">
+          <div class="property-price">$9,500<span style="font-size:1rem;color:var(--text-muted)">/mo</span></div>
+          <div class="property-title" data-en="JBR Beach Front Luxury Flat" data-ar="شقة فاخرة على شاطئ JBR">JBR Beach Front Luxury Flat</div>
+          <div class="property-location" data-en="Jumeirah Beach Residence" data-ar="جميرا بيتش ريزيدنس">Jumeirah Beach Residence</div>
+          <div class="property-specs">
+            <div class="property-spec"><div class="property-spec-val">2</div><div class="property-spec-label" data-en="Beds" data-ar="غرف">Beds</div></div>
+            <div class="property-spec"><div class="property-spec-val">3</div><div class="property-spec-label" data-en="Baths" data-ar="حمامات">Baths</div></div>
+            <div class="property-spec"><div class="property-spec-val">1,900</div><div class="property-spec-label" data-en="Sq. Ft" data-ar="قدم">Sq. Ft</div></div>
+          </div>
+        </div>
+        <div class="property-card-footer">
+          <button class="btn btn-ghost" style="font-size:0.72rem;" data-en="Quick View" data-ar="معاينة سريعة">Quick View</button>
+          <button class="btn btn-gold" style="padding:10px 20px;font-size:0.7rem;" data-en="Contact Agent" data-ar="تواصل مع الوكيل">Contact Agent</button>
+        </div>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:48px;" class="reveal">
+      <a href="#" class="btn btn-outline" data-en="View All Properties" data-ar="عرض جميع العقارات">View All Properties</a>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== STATS ==================== -->
+<div class="stats-section">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-item reveal reveal-delay-1">
+        <div class="stat-num">2,400+</div>
+        <div class="stat-label" data-en="Active Listings" data-ar="عقارات نشطة">Active Listings</div>
+      </div>
+      <div class="stat-item reveal reveal-delay-2">
+        <div class="stat-num">$4.2B</div>
+        <div class="stat-label" data-en="Total Transactions" data-ar="إجمالي المعاملات">Total Transactions</div>
+      </div>
+      <div class="stat-item reveal reveal-delay-3">
+        <div class="stat-num">98%</div>
+        <div class="stat-label" data-en="Client Satisfaction" data-ar="رضا العملاء">Client Satisfaction</div>
+      </div>
+      <div class="stat-item reveal reveal-delay-4">
+        <div class="stat-num">320+</div>
+        <div class="stat-label" data-en="Expert Agents" data-ar="وكيل متخصص">Expert Agents</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== NEW PROJECTS ==================== -->
+<section id="projects" class="section">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label" data-en="Off Plan & New" data-ar="خارج الخطة والجديدة">Off Plan & New</div>
+      <h2 class="section-title" data-en="New Projects" data-ar="المشاريع الجديدة">New Projects</h2>
+      <p class="section-subtitle" data-en="Invest early in landmark developments. Premium off-plan opportunities with exceptional ROI potential." data-ar="استثمر مبكراً في مشاريع بارزة. فرص خارج الخطة بعائد استثماري استثنائي.">Invest early in landmark developments. Premium off-plan opportunities with exceptional ROI potential.</p>
+    </div>
+    <div class="projects-grid reveal">
+      <div class="project-card">
+        <img src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=900&q=80&auto=format&fit=crop" alt="Marina Tower">
+        <div class="project-overlay">
+          <div class="project-name" data-en="Marina Grand Towers" data-ar="أبراج المارينا الكبرى">Marina Grand Towers</div>
+          <div class="project-location" data-en="Dubai Marina · Launching Q3 2025" data-ar="دبي مارينا · إطلاق Q3 2025">Dubai Marina · Launching Q3 2025</div>
+          <div class="project-price" data-en="Starting from $820,000" data-ar="يبدأ من ٨٢٠،٠٠٠ دولار">Starting from $820,000</div>
+        </div>
+      </div>
+      <div class="project-card">
+        <img src="https://images.unsplash.com/photo-1615529328331-f8917597711f?w=600&q=80&auto=format&fit=crop" alt="Nile Residences">
+        <div class="project-overlay">
+          <div class="project-name" data-en="Nile Pearl Residences" data-ar="مساكن لؤلؤة النيل">Nile Pearl Residences</div>
+          <div class="project-location" data-en="Cairo · Under Construction" data-ar="القاهرة · تحت الإنشاء">Cairo · Under Construction</div>
+          <div class="project-price" data-en="Starting from $350,000" data-ar="يبدأ من ٣٥٠،٠٠٠ دولار">Starting from $350,000</div>
+        </div>
+      </div>
+      <div class="project-card">
+        <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=600&q=80&auto=format&fit=crop" alt="Yas Island">
+        <div class="project-overlay">
+          <div class="project-name" data-en="Yas Island Villas" data-ar="فلل جزيرة ياس">Yas Island Villas</div>
+          <div class="project-location" data-en="Abu Dhabi · Q1 2026" data-ar="أبوظبي · Q1 2026">Abu Dhabi · Q1 2026</div>
+          <div class="project-price" data-en="Starting from $1,200,000" data-ar="يبدأ من ١،٢٠٠،٠٠٠ دولار">Starting from $1,200,000</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== AGENTS ==================== -->
+<section id="agents" class="section" style="background: var(--bg-secondary);">
+  <div class="container">
+    <div class="section-header center reveal">
+      <div class="section-label" data-en="Our Experts" data-ar="خبراؤنا">Our Experts</div>
+      <h2 class="section-title" data-en="Top Agents & Brokers" data-ar="أفضل الوكلاء والوسطاء">Top Agents & Brokers</h2>
+      <p class="section-subtitle" data-en="Meet our elite team of real estate professionals with decades of combined experience in luxury property." data-ar="تعرف على فريقنا المتميز من المتخصصين في العقارات الفاخرة.">Meet our elite team of real estate professionals with decades of combined experience in luxury property.</p>
+    </div>
+    <div class="agents-grid">
+      <div class="agent-card reveal reveal-delay-1">
+        <div class="agent-avatar"><img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=200&q=80&fit=crop&crop=face" alt="James"></div>
+        <div class="agent-name" data-en="James Harrington" data-ar="جيمس هارينجتون">James Harrington</div>
+        <div class="agent-title" data-en="Senior Luxury Specialist" data-ar="متخصص فاخر أول">Senior Luxury Specialist</div>
+        <div class="agent-stats">
+          <div class="agent-stat"><div class="agent-stat-val">142</div><div class="agent-stat-label" data-en="Sales" data-ar="صفقة">Sales</div></div>
+          <div class="agent-stat"><div class="agent-stat-val">16yr</div><div class="agent-stat-label" data-en="Exp." data-ar="خبرة">Exp.</div></div>
+        </div>
+        <div class="agent-contact">
+          <button class="agent-btn" title="Call">📞</button>
+          <button class="agent-btn" title="Email">✉</button>
+          <button class="agent-btn" title="WhatsApp">💬</button>
+        </div>
+      </div>
+      <div class="agent-card reveal reveal-delay-2">
+        <div class="agent-avatar"><img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=200&q=80&fit=crop&crop=face" alt="Sarah"></div>
+        <div class="agent-name" data-en="Sarah Al-Rashidi" data-ar="سارة الراشدي">Sarah Al-Rashidi</div>
+        <div class="agent-title" data-en="Investment Properties Director" data-ar="مديرة العقارات الاستثمارية">Investment Properties Director</div>
+        <div class="agent-stats">
+          <div class="agent-stat"><div class="agent-stat-val">218</div><div class="agent-stat-label" data-en="Sales" data-ar="صفقة">Sales</div></div>
+          <div class="agent-stat"><div class="agent-stat-val">12yr</div><div class="agent-stat-label" data-en="Exp." data-ar="خبرة">Exp.</div></div>
+        </div>
+        <div class="agent-contact">
+          <button class="agent-btn" title="Call">📞</button>
+          <button class="agent-btn" title="Email">✉</button>
+          <button class="agent-btn" title="WhatsApp">💬</button>
+        </div>
+      </div>
+      <div class="agent-card reveal reveal-delay-3">
+        <div class="agent-avatar"><img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=200&q=80&fit=crop&crop=face" alt="Ahmed"></div>
+        <div class="agent-name" data-en="Ahmed Al-Mansouri" data-ar="أحمد المنصوري">Ahmed Al-Mansouri</div>
+        <div class="agent-title" data-en="UAE Portfolio Manager" data-ar="مدير محفظة الإمارات">UAE Portfolio Manager</div>
+        <div class="agent-stats">
+          <div class="agent-stat"><div class="agent-stat-val">196</div><div class="agent-stat-label" data-en="Sales" data-ar="صفقة">Sales</div></div>
+          <div class="agent-stat"><div class="agent-stat-val">14yr</div><div class="agent-stat-label" data-en="Exp." data-ar="خبرة">Exp.</div></div>
+        </div>
+        <div class="agent-contact">
+          <button class="agent-btn" title="Call">📞</button>
+          <button class="agent-btn" title="Email">✉</button>
+          <button class="agent-btn" title="WhatsApp">💬</button>
+        </div>
+      </div>
+      <div class="agent-card reveal reveal-delay-4">
+        <div class="agent-avatar"><img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=200&q=80&fit=crop&crop=face" alt="Nour"></div>
+        <div class="agent-name" data-en="Nour El-Sheikh" data-ar="نور الشيخ">Nour El-Sheikh</div>
+        <div class="agent-title" data-en="Egypt & North Africa Lead" data-ar="مسؤولة مصر وشمال أفريقيا">Egypt & North Africa Lead</div>
+        <div class="agent-stats">
+          <div class="agent-stat"><div class="agent-stat-val">167</div><div class="agent-stat-label" data-en="Sales" data-ar="صفقة">Sales</div></div>
+          <div class="agent-stat"><div class="agent-stat-val">9yr</div><div class="agent-stat-label" data-en="Exp." data-ar="خبرة">Exp.</div></div>
+        </div>
+        <div class="agent-contact">
+          <button class="agent-btn" title="Call">📞</button>
+          <button class="agent-btn" title="Email">✉</button>
+          <button class="agent-btn" title="WhatsApp">💬</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== TESTIMONIALS ==================== -->
+<section class="section">
+  <div class="container">
+    <div class="section-header center reveal">
+      <div class="section-label" data-en="Client Stories" data-ar="قصص العملاء">Client Stories</div>
+      <h2 class="section-title" data-en="What Our Clients Say" data-ar="ماذا يقول عملاؤنا">What Our Clients Say</h2>
+    </div>
+    <div class="testimonial-slider reveal">
+      <div class="testimonial-card">
+        <div class="testimonial-quote">"</div>
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text" data-en="Prestige Estates transformed my property search into an extraordinary experience. Their attention to detail and understanding of luxury living is unmatched. My Palm Jumeirah villa is everything I dreamed of." data-ar="حولت Prestige Estates بحثي عن العقار إلى تجربة استثنائية. اهتمامهم بالتفاصيل وفهمهم للحياة الفاخرة لا يُضاهى. فيلتي في نخلة جميرا هي كل ما حلمت به.">Prestige Estates transformed my property search into an extraordinary experience. Their attention to detail and understanding of luxury living is unmatched.</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80&fit=crop&crop=face" alt="Client"></div>
+          <div>
+            <div class="testimonial-name" data-en="Michael Thornton" data-ar="مايكل ثورنتون">Michael Thornton</div>
+            <div class="testimonial-role" data-en="CEO, Thornton Capital" data-ar="الرئيس التنفيذي، ثورنتون كابيتال">CEO, Thornton Capital</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-quote">"</div>
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text" data-en="Their bilingual service and deep knowledge of the Cairo market made our investment seamless. We acquired three properties through them and the ROI has exceeded all expectations." data-ar="خدمتهم ثنائية اللغة ومعرفتهم العميقة بسوق القاهرة جعلت استثمارنا سلساً. اقتنينا ثلاثة عقارات من خلالهم وتجاوز العائد كل التوقعات.">Their bilingual service and deep knowledge of the Cairo market made our investment seamless. We acquired three properties and the ROI has exceeded all expectations.</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80&fit=crop&crop=face" alt="Client"></div>
+          <div>
+            <div class="testimonial-name" data-en="Layla Al-Farsi" data-ar="ليلى الفارسي">Layla Al-Farsi</div>
+            <div class="testimonial-role" data-en="Private Investor" data-ar="مستثمرة خاصة">Private Investor</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-quote">"</div>
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text" data-en="From the first consultation to the final handover, every step was handled with absolute professionalism. Prestige Estates is the only name in luxury property that matters." data-ar="من الاستشارة الأولى إلى التسليم النهائي، تم التعامل مع كل خطوة باحترافية مطلقة. Prestige Estates هو الاسم الوحيد في العقارات الفاخرة الذي يهم.">From the first consultation to the final handover, every step was handled with absolute professionalism. The only name in luxury property that matters.</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&q=80&fit=crop&crop=face" alt="Client"></div>
+          <div>
+            <div class="testimonial-name" data-en="David Chen" data-ar="ديفيد تشن">David Chen</div>
+            <div class="testimonial-role" data-en="Chairman, Pacific Holdings" data-ar="رئيس مجلس الإدارة، باسيفيك هولدينجز">Chairman, Pacific Holdings</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== MORTGAGE CALCULATOR ==================== -->
+<section id="calculator" class="section" style="background: var(--bg-secondary);">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label" data-en="Finance Planning" data-ar="التخطيط المالي">Finance Planning</div>
+      <h2 class="section-title" data-en="Mortgage Calculator" data-ar="حاسبة التمويل العقاري">Mortgage Calculator</h2>
+      <p class="section-subtitle" data-en="Plan your investment with our advanced financing calculator. Get instant monthly payment estimates." data-ar="خطط لاستثمارك بحاسبتنا المتقدمة للتمويل. احصل على تقديرات فورية للأقساط الشهرية.">Plan your investment with our advanced financing calculator.</p>
+    </div>
+    <div class="calculator-wrap reveal">
+      <div class="calc-left">
+        <div class="calc-field">
+          <label class="calc-label" data-en="Property Price (USD)" data-ar="سعر العقار (دولار)">Property Price (USD)</label>
+          <input class="calc-input" type="number" id="calcPrice" value="1500000" min="100000">
+          <input class="calc-slider" type="range" id="calcPriceSlider" min="100000" max="10000000" value="1500000" step="50000">
+        </div>
+        <div class="calc-field">
+          <label class="calc-label" data-en="Down Payment (%)" data-ar="الدفعة المقدمة (٪)">Down Payment (%)</label>
+          <input class="calc-input" type="number" id="calcDown" value="20" min="5" max="80">
+          <input class="calc-slider" type="range" id="calcDownSlider" min="5" max="80" value="20">
+        </div>
+        <div class="calc-field">
+          <label class="calc-label" data-en="Interest Rate (% per annum)" data-ar="نسبة الفائدة (٪ سنوياً)">Interest Rate (% per annum)</label>
+          <input class="calc-input" type="number" id="calcRate" value="4.5" min="1" max="15" step="0.1">
+          <input class="calc-slider" type="range" id="calcRateSlider" min="1" max="15" value="4.5" step="0.1">
+        </div>
+        <div class="calc-field">
+          <label class="calc-label" data-en="Loan Term (Years)" data-ar="مدة القرض (سنوات)">Loan Term (Years)</label>
+          <input class="calc-input" type="number" id="calcTerm" value="25" min="5" max="30">
+          <input class="calc-slider" type="range" id="calcTermSlider" min="5" max="30" value="25">
+        </div>
+        <button class="btn btn-gold" onclick="calcMortgage()" data-en="Calculate Now" data-ar="احسب الآن">Calculate Now</button>
+      </div>
+      <div class="calc-right">
+        <div class="calc-result-label" data-en="Monthly Payment" data-ar="القسط الشهري">Monthly Payment</div>
+        <div class="calc-result-amount" id="calcMonthly">$6,482</div>
+        <div class="calc-result-period" data-en="per month over 25 years" data-ar="شهرياً على مدى ٢٥ عاماً">per month over 25 years</div>
+        <div class="calc-breakdown">
+          <div class="calc-breakdown-item">
+            <div class="calc-breakdown-label" data-en="Property Price" data-ar="سعر العقار">Property Price</div>
+            <div class="calc-breakdown-val" id="calcPriceDisplay">$1,500,000</div>
+          </div>
+          <div class="calc-breakdown-item">
+            <div class="calc-breakdown-label" data-en="Down Payment" data-ar="الدفعة المقدمة">Down Payment</div>
+            <div class="calc-breakdown-val" id="calcDownDisplay">$300,000 (20%)</div>
+          </div>
+          <div class="calc-breakdown-item">
+            <div class="calc-breakdown-label" data-en="Loan Amount" data-ar="مبلغ القرض">Loan Amount</div>
+            <div class="calc-breakdown-val" id="calcLoanDisplay">$1,200,000</div>
+          </div>
+          <div class="calc-breakdown-item">
+            <div class="calc-breakdown-label" data-en="Total Interest" data-ar="إجمالي الفائدة">Total Interest</div>
+            <div class="calc-breakdown-val" id="calcInterestDisplay">$744,600</div>
+          </div>
+          <div class="calc-breakdown-item">
+            <div class="calc-breakdown-label" data-en="Total Cost" data-ar="التكلفة الإجمالية">Total Cost</div>
+            <div class="calc-breakdown-val" id="calcTotalDisplay">$1,944,600</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== INSIGHTS ==================== -->
+<section id="insights" class="section">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label" data-en="Market Intelligence" data-ar="ذكاء السوق">Market Intelligence</div>
+      <h2 class="section-title" data-en="Real Estate Insights" data-ar="رؤى العقارات">Real Estate Insights</h2>
+      <p class="section-subtitle" data-en="Stay ahead with expert market analysis, investment guides and luxury property news." data-ar="ابق متقدماً بتحليلات السوق المتخصصة وأدلة الاستثمار وأخبار العقارات الفاخرة.">Stay ahead with expert market analysis, investment guides and luxury property news.</p>
+    </div>
+    <div class="insights-grid">
+      <div class="insight-card reveal reveal-delay-1">
+        <div class="insight-img"><img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=600&q=80&auto=format&fit=crop" alt="Dubai Market" loading="lazy"></div>
+        <div class="insight-body">
+          <div class="insight-cat" data-en="Market Report" data-ar="تقرير السوق">Market Report</div>
+          <div class="insight-title" data-en="Dubai Luxury Property Market Hits Record High in Q2 2025" data-ar="سوق العقارات الفاخرة في دبي يسجل رقماً قياسياً في Q2 2025">Dubai Luxury Property Market Hits Record High in Q2 2025</div>
+          <div class="insight-date">May 14, 2025</div>
+        </div>
+      </div>
+      <div class="insight-card reveal reveal-delay-2">
+        <div class="insight-img"><img src="https://images.unsplash.com/photo-1551524559-8af4e6624178?w=600&q=80&auto=format&fit=crop" alt="Investment" loading="lazy"></div>
+        <div class="insight-body">
+          <div class="insight-cat" data-en="Investment Guide" data-ar="دليل الاستثمار">Investment Guide</div>
+          <div class="insight-title" data-en="Top 5 Emerging Investment Zones in Cairo's New Capital" data-ar="أفضل 5 مناطق استثمار ناشئة في العاصمة الإدارية الجديدة بالقاهرة">Top 5 Emerging Investment Zones in Cairo's New Capital</div>
+          <div class="insight-date">May 8, 2025</div>
+        </div>
+      </div>
+      <div class="insight-card reveal reveal-delay-3">
+        <div class="insight-img"><img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=600&q=80&auto=format&fit=crop" alt="Interior" loading="lazy"></div>
+        <div class="insight-body">
+          <div class="insight-cat" data-en="Lifestyle" data-ar="أسلوب حياة">Lifestyle</div>
+          <div class="insight-title" data-en="Inside the World's Most Spectacular Luxury Penthouses of 2025" data-ar="داخل أكثر شقق البنتهاوس الفاخرة روعةً في العالم لعام 2025">Inside the World's Most Spectacular Luxury Penthouses of 2025</div>
+          <div class="insight-date">April 30, 2025</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FAQ ==================== -->
+<section class="section" style="background: var(--bg-secondary);">
+  <div class="container" style="max-width:860px;">
+    <div class="section-header center reveal">
+      <div class="section-label" data-en="Got Questions?" data-ar="لديك أسئلة؟">Got Questions?</div>
+      <h2 class="section-title" data-en="Frequently Asked" data-ar="الأسئلة الشائعة">Frequently Asked</h2>
+    </div>
+    <div class="faq-list reveal">
+      <div class="faq-item">
+        <div class="faq-q">
+          <span data-en="How do I schedule a property viewing?" data-ar="كيف أحدد موعداً لمعاينة العقار؟">How do I schedule a property viewing?</span>
+          <div class="faq-icon">+</div>
+        </div>
+        <div class="faq-a"><div class="faq-a-inner" data-en="You can schedule viewings directly through our platform by clicking 'Book a Visit' on any property listing, or contact your assigned agent directly. We offer both in-person and virtual video tours." data-ar="يمكنك جدولة المعاينات مباشرةً عبر منصتنا بالنقر على 'احجز زيارة' في أي قائمة عقارات، أو التواصل مع وكيلك مباشرةً. نقدم جولات شخصية وافتراضية بالفيديو.">You can schedule viewings directly through our platform by clicking 'Book a Visit' on any property listing, or contact your assigned agent directly. We offer both in-person and virtual video tours.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">
+          <span data-en="What documents are required for purchasing a property?" data-ar="ما المستندات المطلوبة لشراء عقار؟">What documents are required for purchasing a property?</span>
+          <div class="faq-icon">+</div>
+        </div>
+        <div class="faq-a"><div class="faq-a-inner" data-en="Typically you'll need a valid passport, proof of address, source of funds documentation, and a signed letter of intent. For mortgage purchases, additional financial statements are required. Our agents guide you through every step." data-ar="عادةً ستحتاج إلى جواز سفر ساري المفعول وإثبات العنوان ووثائق مصدر الأموال وخطاب نية موقع. للمشتريات التمويلية، تكون البيانات المالية الإضافية مطلوبة. يرشدك وكلاؤنا في كل خطوة.">Typically you'll need a valid passport, proof of address, source of funds documentation, and a signed letter of intent. Our agents guide you through every step.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">
+          <span data-en="Can foreigners buy property in Dubai and Egypt?" data-ar="هل يمكن للأجانب شراء عقارات في دبي ومصر؟">Can foreigners buy property in Dubai and Egypt?</span>
+          <div class="faq-icon">+</div>
+        </div>
+        <div class="faq-a"><div class="faq-a-inner" data-en="Yes. Dubai allows full freehold ownership in designated areas for all nationalities. Egypt also permits foreign ownership of up to two properties. We specialize in guiding international buyers through local regulations seamlessly." data-ar="نعم. تتيح دبي الملكية الحرة الكاملة في مناطق محددة لجميع الجنسيات. وتسمح مصر أيضاً للأجانب بتملك ما يصل إلى عقارين. نحن متخصصون في توجيه المشترين الدوليين عبر اللوائح المحلية بسلاسة.">Yes. Dubai allows full freehold ownership in designated areas for all nationalities. Egypt also permits foreign ownership of up to two properties. We specialize in guiding international buyers through local regulations seamlessly.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">
+          <span data-en="What is the typical ROI on luxury properties?" data-ar="ما العائد الاستثماري المعتاد على العقارات الفاخرة؟">What is the typical ROI on luxury properties?</span>
+          <div class="faq-icon">+</div>
+        </div>
+        <div class="faq-a"><div class="faq-a-inner" data-en="Luxury properties in Dubai typically yield 5-8% annual rental returns, with capital appreciation of 8-15% in premium zones. Cairo's new developments have seen 20%+ capital growth. We provide detailed investment analyses for each property." data-ar="تحقق العقارات الفاخرة في دبي عادةً عوائد إيجارية سنوية 5-8٪، مع زيادة رأس المال 8-15٪ في المناطق المتميزة. شهدت مشاريع القاهرة الجديدة نمواً رأسمالياً 20٪+. نقدم تحليلات استثمارية مفصلة لكل عقار.">Luxury properties in Dubai typically yield 5-8% annual rental returns, with capital appreciation of 8-15% in premium zones. Cairo's new developments have seen 20%+ capital growth.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== NEWSLETTER ==================== -->
+<div class="newsletter-section">
+  <div class="container">
+    <div class="newsletter-inner reveal">
+      <div class="newsletter-text">
+        <h2 data-en="Stay Ahead of the Market" data-ar="ابقَ في مقدمة السوق">Stay Ahead of the Market</h2>
+        <p data-en="Subscribe for exclusive listings, market insights and investment opportunities." data-ar="اشترك للحصول على قوائع حصرية ورؤى السوق وفرص الاستثمار.">Subscribe for exclusive listings, market insights and investment opportunities.</p>
+      </div>
+      <div class="newsletter-form">
+        <input class="newsletter-input" type="email" placeholder="Your email address">
+        <button class="newsletter-submit" data-en="Subscribe" data-ar="اشترك">Subscribe</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== FOOTER ==================== -->
+<footer id="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo" style="margin-bottom:0;">
+          <div class="nav-logo-icon">P</div>
+          <div class="nav-logo-text" style="color:#fff;">Prestige<span>Estates</span></div>
+        </div>
+        <p data-en="The region's most trusted luxury real estate platform. Connecting discerning buyers with the world's finest properties since 2008." data-ar="المنصة العقارية الفاخرة الأكثر ثقة في المنطقة. نربط المشترين المميزين بأفخم العقارات في العالم منذ عام 2008.">The region's most trusted luxury real estate platform. Connecting discerning buyers with the world's finest properties since 2008.</p>
+      </div>
+      <div class="footer-col">
+        <h4 data-en="Properties" data-ar="العقارات">Properties</h4>
+        <div class="footer-links">
+          <a class="footer-link" href="#" data-en="Buy Properties" data-ar="شراء عقار">Buy Properties</a>
+          <a class="footer-link" href="#" data-en="Rent Properties" data-ar="إيجار عقار">Rent Properties</a>
+          <a class="footer-link" href="#" data-en="New Projects" data-ar="مشاريع جديدة">New Projects</a>
+          <a class="footer-link" href="#" data-en="Commercial" data-ar="تجاري">Commercial</a>
+          <a class="footer-link" href="#" data-en="Investment" data-ar="استثمار">Investment</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4 data-en="Company" data-ar="الشركة">Company</h4>
+        <div class="footer-links">
+          <a class="footer-link" href="#" data-en="About Us" data-ar="من نحن">About Us</a>
+          <a class="footer-link" href="#" data-en="Our Agents" data-ar="وكلاؤنا">Our Agents</a>
+          <a class="footer-link" href="#" data-en="Blog & News" data-ar="المدونة والأخبار">Blog & News</a>
+          <a class="footer-link" href="#" data-en="Careers" data-ar="وظائف">Careers</a>
+          <a class="footer-link" href="#" data-en="Contact" data-ar="تواصل">Contact</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4 data-en="Contact" data-ar="تواصل">Contact</h4>
+        <div class="footer-links">
+          <a class="footer-link" href="tel:+97144001122">+971 4 400 1122</a>
+          <a class="footer-link" href="tel:+20220012345">+20 2 2001 2345</a>
+          <a class="footer-link" href="mailto:info@prestigeestates.com">info@prestigeestates.com</a>
+          <div class="footer-link" data-en="Dubai Marina, UAE" data-ar="دبي مارينا، الإمارات">Dubai Marina, UAE</div>
+          <div class="footer-link" data-en="New Cairo, Egypt" data-ar="القاهرة الجديدة، مصر">New Cairo, Egypt</div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy" data-en="© 2025 Prestige Estates. All rights reserved." data-ar="© 2025 Prestige Estates. جميع الحقوق محفوظة.">© 2025 Prestige Estates. All rights reserved.</div>
+      <div class="footer-social">
+        <button class="social-btn" title="Instagram">📷</button>
+        <button class="social-btn" title="LinkedIn">in</button>
+        <button class="social-btn" title="Twitter">𝕏</button>
+        <button class="social-btn" title="YouTube">▶</button>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ==================== JAVASCRIPT ==================== -->
+<script>
+// ── THEME TOGGLE ─────────────────────────────────────
+const html = document.documentElement;
+const themeToggle = document.getElementById('themeToggle');
+const storedTheme = localStorage.getItem('pe-theme') || 'light';
+html.setAttribute('data-theme', storedTheme);
+themeToggle.addEventListener('click', () => {
+  const isDark = html.getAttribute('data-theme') === 'dark';
+  const next = isDark ? 'light' : 'dark';
+  html.setAttribute('data-theme', next);
+  localStorage.setItem('pe-theme', next);
+});
+
+// ── LANGUAGE TOGGLE ──────────────────────────────────
+const langToggle = document.getElementById('langToggle');
+let currentLang = localStorage.getItem('pe-lang') || 'en';
+function applyLang(lang) {
+  html.setAttribute('data-lang', lang);
+  html.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+  langToggle.textContent = lang === 'ar' ? 'EN' : 'عربي';
+  document.querySelectorAll('[data-en][data-ar]').forEach(el => {
+    el.textContent = el.getAttribute('data-' + lang);
+  });
+  localStorage.setItem('pe-lang', lang);
+  currentLang = lang;
+}
+applyLang(currentLang);
+langToggle.addEventListener('click', () => applyLang(currentLang === 'en' ? 'ar' : 'en'));
+
+// ── NAVBAR SCROLL ────────────────────────────────────
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 60);
+}, { passive: true });
+
+// ── MOBILE MENU ──────────────────────────────────────
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+hamburger.addEventListener('click', () => {
+  mobileMenu.classList.toggle('open');
+  document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+});
+mobileMenu.querySelectorAll('.mobile-link').forEach(link => {
+  link.addEventListener('click', () => {
+    mobileMenu.classList.remove('open');
+    document.body.style.overflow = '';
+  });
+});
+
+// ── HERO SLIDER ──────────────────────────────────────
+const slides = document.querySelectorAll('.hero-slide');
+const dots = document.querySelectorAll('.hero-dot');
+let current = 0, timer;
+function goSlide(idx) {
+  slides[current].classList.remove('active');
+  dots[current].classList.remove('active');
+  current = idx;
+  slides[current].classList.add('active');
+  dots[current].classList.add('active');
+}
+function nextSlide() { goSlide((current + 1) % slides.length); }
+function startAuto() { timer = setInterval(nextSlide, 5500); }
+function stopAuto() { clearInterval(timer); }
+dots.forEach(d => d.addEventListener('click', () => { stopAuto(); goSlide(+d.dataset.idx); startAuto(); }));
+startAuto();
+
+// ── SEARCH TABS ──────────────────────────────────────
+document.querySelectorAll('.search-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.search-tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+  });
+});
+
+// ── LISTING TABS ─────────────────────────────────────
+document.querySelectorAll('.listing-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.listing-tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+  });
+});
+
+// ── WISHLIST SAVE ────────────────────────────────────
+document.querySelectorAll('.property-save').forEach(btn => {
+  btn.addEventListener('click', () => {
+    btn.classList.toggle('saved');
+    btn.textContent = btn.classList.contains('saved') ? '♥' : '♡';
+  });
+});
+
+// ── FAQ ──────────────────────────────────────────────
+document.querySelectorAll('.faq-q').forEach(q => {
+  q.addEventListener('click', () => {
+    const item = q.parentElement;
+    item.classList.toggle('open');
+  });
+});
+
+// ── MORTGAGE CALCULATOR ───────────────────────────────
+function fmt(n) { return '$' + Math.round(n).toLocaleString(); }
+function calcMortgage() {
+  const price = +document.getElementById('calcPrice').value || 0;
+  const down = (+document.getElementById('calcDown').value || 0) / 100;
+  const rate = (+document.getElementById('calcRate').value || 0) / 100 / 12;
+  const term = (+document.getElementById('calcTerm').value || 0) * 12;
+  const loan = price * (1 - down);
+  let monthly;
+  if (rate === 0) { monthly = loan / term; }
+  else { monthly = loan * rate * Math.pow(1 + rate, term) / (Math.pow(1 + rate, term) - 1); }
+  const total = monthly * term;
+  const interest = total - loan;
+  document.getElementById('calcMonthly').textContent = fmt(monthly);
+  document.getElementById('calcPriceDisplay').textContent = fmt(price);
+  document.getElementById('calcDownDisplay').textContent = fmt(price * down) + ' (' + Math.round(down*100) + '%)';
+  document.getElementById('calcLoanDisplay').textContent = fmt(loan);
+  document.getElementById('calcInterestDisplay').textContent = fmt(interest);
+  document.getElementById('calcTotalDisplay').textContent = fmt(total);
+  const period = document.querySelector('.calc-result-period');
+  const yrs = +document.getElementById('calcTerm').value;
+  period.textContent = currentLang === 'ar' ? `شهرياً على مدى ${yrs} عاماً` : `per month over ${yrs} years`;
+}
+// Sync sliders and inputs
+[['calcPrice','calcPriceSlider'],['calcDown','calcDownSlider'],['calcRate','calcRateSlider'],['calcTerm','calcTermSlider']].forEach(([inp, sld]) => {
+  const i = document.getElementById(inp), s = document.getElementById(sld);
+  i.addEventListener('input', () => { s.value = i.value; calcMortgage(); });
+  s.addEventListener('input', () => { i.value = s.value; calcMortgage(); });
+});
+calcMortgage();
+
+// ── SCROLL REVEAL ─────────────────────────────────────
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); } });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+// ── ACTIVE NAV LINK ───────────────────────────────────
+const sections = ['properties','projects','agents','insights'];
+const navLinks = document.querySelectorAll('.nav-link');
+window.addEventListener('scroll', () => {
+  let found = '';
+  sections.forEach(id => {
+    const el = document.getElementById(id);
+    if (el && window.scrollY + 100 >= el.offsetTop) found = id;
+  });
+  navLinks.forEach(link => {
+    const href = link.getAttribute('href').replace('#', '');
+    link.classList.toggle('active', href === found);
+    if (!found) navLinks[0].classList.add('active');
+  });
+}, { passive: true });
+</script>
+</body>
+</html>
